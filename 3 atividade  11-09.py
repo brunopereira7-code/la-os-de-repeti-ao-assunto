@@ -1,21 +1,20 @@
-import streamlit as st
-import time
+import streamlit as st 
 
-st.title("calculadora")
-n1=st.number_input("digite o numero 1:")
-n2=st.number_input("digite o numero 2:")
 
-st.write("clique no botao")
-#eu botei os calculo na variavel do botao era pra bota no if st.button
-soma=n1+n2
-subtraçao=n1-n2
-multiplicacao=n1*n2
-divisao=n1/n2
 
+st.title("Calculadora")
+st.header("laço de repetiçao-for")
+st.write("Escrever uma calculadora")
+
+soma=0 
+for i in range(1,6):
+    numero=st.number_input(f"Digite o {i}º:",step=1,min_value=0)
+    soma= soma+ numero
+    
 
 if st.button("iniciar"):
-    st.write(f"a sua soma é{soma}")
-    st.write(f"a sua subtraçao é{subtraçao}")
-    st.write(f"a sua multiplicaçao é{multiplicacao}")
-    st.write(f"a sua divisao é {divisao}")
+    st.success(f"A soma dos numeros é {soma}")
+else:
+    st.info("informe o numero")
+
 
